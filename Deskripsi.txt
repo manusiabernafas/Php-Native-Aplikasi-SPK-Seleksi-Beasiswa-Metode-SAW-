@@ -1,0 +1,53 @@
+Deskripsi
+Source code Sistem Pendukung Keputusan (SPK) berbasis PHP Native dan MySQL untuk seleksi penerima beasiswa, siswa teladan, atau seleksi lain yang memakai beberapa kriteria berbobot. Aplikasi memakai dua metode sekaligus, SAW (Simple Additive Weighting) dan TOPSIS, dan menampilkan setiap langkah perhitungannya lengkap dengan rumus: bobot ternormalisasi, matriks keputusan, normalisasi, matriks terbobot, solusi ideal positif dan negatif, jarak, sampai nilai preferensi.
+
+Cocok untuk sekolah, kampus, desa, atau perusahaan yang butuh seleksi yang bisa dipertanggungjawabkan, juga sebagai referensi skripsi dan tugas akhir. Kriteria bisa berupa angka langsung atau pilihan (sub-kriteria), data alternatif bisa diimpor dari Excel, dan hasilnya keluar sebagai peringkat dengan status diterima sesuai kuota, laporan siap cetak, serta halaman hasil untuk umum.
+Cara kerja
+Data tersimpan di MySQL: periode seleksi, kriteria (bobot, jenis benefit/cost, tipe angka/pilihan), sub-kriteria, alternatif, matriks nilai, pengaturan, dan pengguna. Setiap periode punya kriteria dan alternatif sendiri, dan kriteria bisa disalin dari periode sebelumnya. Mesin perhitungan ada di satu berkas dan mengembalikan seluruh langkah antara, bukan hanya skor akhir, sehingga halaman perhitungan bisa menampilkan tabel per langkah untuk diperiksa ulang secara manual.
+
+Bobot dinormalisasi otomatis. SAW menormalisasi dengan max (benefit) atau min (cost) lalu menjumlahkan nilai terbobot. TOPSIS memakai normalisasi vektor, solusi ideal positif dan negatif yang dibalik untuk kriteria cost, jarak Euclid, dan nilai preferensi. Alternatif dengan nilai yang belum lengkap tidak ikut dihitung dan ditampilkan sebagai peringatan, sehingga tidak dianggap bernilai nol. Skor sama mendapat peringkat sama, dan hasil SAW dan TOPSIS bisa dibandingkan berdampingan.
+
+Ada dua peran: admin (periode, kriteria, pengaturan, pengguna) dan penilai (alternatif, impor CSV, penilaian). Matriks nilai divalidasi di server dan tidak ada yang disimpan bila satu sel salah. Keamanan memakai PDO prepared statement, CSRF, password_hash, batas percobaan login per IP, escape output, .htaccess yang menutup folder internal, dan ekspor CSV yang aman dari formula injection. Hasil perhitungan sudah diuji cocok dengan perhitungan acuan yang dihitung terpisah.
+Fitur
+Dua metode sekaligus: SAW dan TOPSIS, bisa dipilih metode utama per periode
+Setiap langkah perhitungan ditampilkan lengkap dengan rumus
+Bobot kriteria dinormalisasi otomatis, indikator total bobot 100%
+Kriteria benefit / cost, isian angka langsung atau pilihan (sub-kriteria)
+Banyak periode seleksi, kriteria bisa disalin dari periode lain
+Alur kerja 5 langkah: kriteria, alternatif, penilaian, perhitungan, hasil
+Matriks penilaian diisi langsung dalam satu tabel, sel kosong ditandai
+Validasi server: tidak ada nilai tersimpan bila satu sel salah
+Alternatif dengan nilai belum lengkap tidak ikut dihitung + peringatan
+Impor alternatif & nilai dari CSV/Excel (pilihan boleh ditulis keterangannya)
+Peringkat dengan status diterima sesuai kuota, skor sama = peringkat sama
+Perbandingan peringkat SAW vs TOPSIS berdampingan
+Dasbor: kelengkapan data, 8 peringkat teratas, komposisi bobot
+Laporan hasil siap cetak / PDF dengan kop dan tanda tangan
+Halaman hasil untuk umum (tanpa login) dengan pencarian nama
+Ekspor hasil ke CSV
+Dua peran: admin dan penilai
+Data contoh: Seleksi Beasiswa Prestasi (40 siswa) & Siswa Teladan (15 siswa)
+Tampilan kalkulator ilmiah: indigo, lime, angka monospace, font Montserrat
+Desimal format Indonesia (koma), responsif di HP
+Hasil diuji cocok dengan perhitungan acuan, jalan di XAMPP tanpa framework
+Panduan instalasi
+Kebutuhan: PHP 8.0 atau lebih baru dan MySQL/MariaDB. Paling mudah pakai XAMPP atau Laragon.
+
+Ekstrak file ZIP lalu pindahkan folder spk-saw-topsis ke folder web server:
+
+XAMPP: C:\xampp\htdocs\spk-saw-topsis
+Laragon: C:\laragon\www\spk-saw-topsis
+Jalankan Apache dan MySQL.
+
+Buka http://localhost/phpmyadmin, klik Import, pilih database/spk_beasiswa.sql, lalu klik Import.
+
+Atau lewat terminal:
+
+mysql -u root -p < database/spk_beasiswa.sql
+Jika user/password MySQL kamu bukan bawaan XAMPP, sesuaikan config/database.php.
+
+Buka http://localhost/spk-saw-topsis lalu masuk:
+
+Admin: admin / admin123
+Penilai: penilai / penilai123
+Ikuti alur di bagian atas: Kriteria & bobot → Alternatif → Penilaian → Perhitungan → Hasil. Ganti nama instansi di Pengaturan dan ganti semua kata sandi di Akun.

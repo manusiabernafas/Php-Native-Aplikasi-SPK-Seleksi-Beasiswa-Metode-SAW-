@@ -1,0 +1,17 @@
+@page { size: A4; margin: 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ecebe6; font: 10.5pt/1.45 'Montserrat', Arial, sans-serif; color: #111; }
+.alat { position: sticky; top: 0; text-align: center; padding: 10px; background: #26215c; }
+.alat button { background: #c6f135; color: #1a1640; border: 0; border-radius: 6px; padding: 9px 18px; font: 700 14px 'Montserrat', sans-serif; cursor: pointer; }
+.lembar { max-width: 210mm; margin: 10mm auto; background: #fff; padding: 14mm; }
+.kop { text-align: center; border-bottom: 3px double #111; padding-bottom: 6px; }
+.kop h1 { margin: 0; font-size: 15pt; letter-spacing: .03em; } .kop p { margin: 2px 0 0; font-size: 9.5pt; }
+h2 { text-align: center; font-size: 13pt; margin: 14px 0 4px; text-decoration: underline; }
+h3 { font-size: 11pt; margin: 14px 0 6px; }
+.tengah { text-align: center; } .kanan { text-align: right; font-family: 'Fira Code', monospace; } .kecil { font-size: 9pt; }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+th, td { border: 1px solid #444; padding: 3px 6px; } th { background: #eeedf6; }
+tr.lolos td { background: #f3fbdc; font-weight: 600; }
+.ttd { margin-top: 14mm; margin-left: auto; width: 70mm; }
+.ttd .nama { margin-top: 18mm; font-weight: 700; text-decoration: underline; }
+@media print { body { background: #fff; } .alat { display: none; } .lembar { margin: 0; padding: 0; max-width: none; } tr { break-inside: avoid; } }
